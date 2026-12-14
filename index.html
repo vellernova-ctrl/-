@@ -1,188 +1,163 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Нова Веллер — Калькулятор калорий и БЖУ</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    :root {
-      --bg: #F6F3EC;
-      --card: #FFFFFF;
-      --olive: #2D3E2E;
-      --olive-light: #4A614B;
-      --sand: #E8E1D3;
-      --accent: #C89D66;
-      --text: #222822;
-      --muted: #6C726C;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 14px; line-height: 1.45; }
-    .container { max-width: 480px; margin: 0 auto; }
-    .header { background: var(--olive); color: #fff; border-radius: 18px; padding: 18px; text-align: center; margin-bottom: 14px; }
-    .header h1 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-    .header p { font-size: 13px; color: #DCE3DC; }
-    .card { background: var(--card); border-radius: 18px; padding: 16px; margin-bottom: 14px; box-shadow: 0 4px 14px rgba(45,62,46,0.06); }
-    .label { display: block; font-size: 13px; font-weight: 600; color: var(--olive); margin-bottom: 6px; }
-    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .radio-btn { display: block; text-align: center; padding: 10px; border: 1.5px solid var(--sand); border-radius: 12px; font-size: 14px; font-weight: 600; cursor: pointer; background: #FAF8F5; color: var(--text); transition: 0.2s; }
-    input[type="radio"] { display: none; }
-    input[type="radio"]:checked + .radio-btn { background: var(--olive); color: #fff; border-color: var(--olive); }
-    input[type="number"], select { width: 100%; padding: 10px 12px; border: 1.5px solid var(--sand); border-radius: 12px; font-size: 15px; background: #FAF8F5; color: var(--text); outline: none; }
-    input[type="number"]:focus, select:focus { border-color: var(--olive); background: #fff; }
-    .field { margin-bottom: 12px; }
-    .btn-calc { width: 100%; padding: 14px; background: var(--olive); color: #fff; border: none; border-radius: 14px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 4px; }
-    .result-box { display: none; }
-    .kcal-banner { background: var(--bg); border: 1.5px solid var(--sand); border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 12px; }
-    .kcal-title { font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
-    .kcal-val { font-size: 32px; font-weight: 800; color: var(--olive); margin: 4px 0; }
-    .kcal-sub { font-size: 12px; color: var(--olive-light); }
-    .macros { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
-    .macro-item { background: #FAF8F5; border: 1px solid var(--sand); border-radius: 12px; padding: 10px 4px; text-align: center; }
-    .macro-num { font-size: 15px; font-weight: 700; color: var(--olive); }
-    .macro-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .tip { background: #FDF8F0; border-left: 3px solid var(--accent); padding: 10px 12px; border-radius: 8px; font-size: 12.5px; color: #5A4B35; margin-bottom: 14px; }
-    .tg-btn { display: block; width: 100%; text-align: center; padding: 13px; border-radius: 13px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; margin-bottom: 8px; }
-    .tg-primary { background: var(--sand); color: var(--olive); }
-    .tg-secondary { background: #fff; color: var(--olive); border: 1.5px solid var(--olive); }
-    .disclaimer { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; line-height: 1.35; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Нова Веллер — Калькулятор КБЖУ</title>
+<script src="https://telegram.org"></script>
+<style>
+:root{--bg:#F6F3EC;--card:#FFFFFF;--olive:#2D3E2E;--olive-l:#4A614B;--sand:#E8E1D3;--accent:#C89D66;--text:#222822;--muted:#6C726C;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;}
+body{background:var(--bg);color:var(--text);padding:14px;line-height:1.45;}
+.container{max-width:480px;margin:0 auto;}
+.header{background:var(--olive);color:#fff;border-radius:18px;padding:18px;text-align:center;margin-bottom:14px;}
+.header h1{font-size:20px;font-weight:700;margin-bottom:4px;}
+.header p{font-size:13px;color:#DCE3DC;}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(45,62,46,0.06);}
+.label{display:block;font-size:13px;font-weight:600;color:var(--olive);margin-bottom:6px;}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;}
+.row-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;}
+.radio-btn{display:block;text-align:center;padding:10px;border:1.5px solid var(--sand);border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;background:#FAF8F5;color:var(--text);}
+input[type="radio"]{display:none;}
+input[type="radio"]:checked+.radio-btn{background:var(--olive);color:#fff;border-color:var(--olive);}
+input[type="number"],select{width:100%;padding:10px 12px;border:1.5px solid var(--sand);border-radius:12px;font-size:15px;background:#FAF8F5;color:var(--text);outline:none;}
+.field{margin-bottom:12px;}
+.btn-calc{width:100%;padding:14px;background:var(--olive);color:#fff;border:none;border-radius:14px;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px;}
+.result-box{display:none;}
+.kcal-banner{background:var(--bg);border:1.5px solid var(--sand);border-radius:14px;padding:14px;text-align:center;margin-bottom:12px;}
+.kcal-title{font-size:12px;text-transform:uppercase;color:var(--muted);}
+.kcal-val{font-size:32px;font-weight:800;color:var(--olive);margin:4px 0;}
+.kcal-sub{font-size:12px;color:var(--olive-l);}
+.macros{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;}
+.macro-item{background:#FAF8F5;border:1px solid var(--sand);border-radius:12px;padding:10px 4px;text-align:center;}
+.macro-num{font-size:15px;font-weight:700;color:var(--olive);}
+.macro-lbl{font-size:11px;color:var(--muted);margin-top:2px;}
+.tip{background:#FDF8F0;border-left:3px solid var(--accent);padding:10px 12px;border-radius:8px;font-size:12.5px;color:#5A4B35;margin-bottom:14px;}
+.tg-btn{display:block;width:100%;text-align:center;padding:13px;border-radius:13px;font-size:14px;font-weight:700;cursor:pointer;border:none;margin-bottom:8px;}
+.tg-primary{background:var(--sand);color:var(--olive);}
+.tg-secondary{background:#fff;color:var(--olive);border:1.5px solid var(--olive);}
+.disclaimer{font-size:11px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.35;}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>Нова Веллер | Калькулятор КБЖУ</h1>
-      <p>Бережный расчёт нормы калорий, белков, жиров, углеводов и воды</p>
-    </div>
+<div class="container">
+<div class="header"><h1>Нова Веллер | Калькулятор КБЖУ</h1><p>Бережный расчёт нормы калорий, БЖУ и воды</p></div>
+<div class="card">
+<span class="label">Ваш пол</span>
+<div class="row">
+<label><input type="radio" name="gender" value="female" checked><span class="radio-btn">Женский</span></label>
+<label><input type="radio" name="gender" value="male"><span class="radio-btn">Мужской</span></label>
+</div>
+<div class="row-3">
+<div><label class="label" for="age">Возраст (лет)</label><input type="number" id="age" value="32" min="18" max="90" /></div>
+<div><label class="label" for="height">Рост (см)</label><input type="number" id="height" value="165" min="130" max="220" /></div>
+<div><label class="label" for="weight">Вес (кг)</label><input type="number" id="weight" value="68" min="35" max="250" /></div>
+</div>
+<div class="field"><label class="label" for="activity">Уровень активности</label>
+<select id="activity">
+<option value="1.2">Минимальная (сидячая работа, мало шагов)</option>
+<option value="1.375" selected>Лёгкая (прогулки, 1–2 тренировки в неделю)</option>
+<option value="1.55">Средняя (3–4 тренировки, активный день)</option>
+<option value="1.725">Высокая (5+ тренировок или физический труд)</option>
+</select></div>
+<div class="field"><label class="label" for="goal">Ваша главная цель</label>
+<select id="goal">
+<option value="lose" selected>Комфортное похудение и снижение отёков</option>
+<option value="maintain">Поддержание текущего веса и тонуса</option>
+<option value="gain">Плавный набор мышечной массы</option>
+</select></div>
+<button type="button" class="btn-calc" id="calcBtn">Рассчитать мою норму</button>
+</div>
+<div class="card result-box" id="result">
+<div class="kcal-banner"><div class="kcal-title">Ваша дневная норма</div><div class="kcal-val" id="kcalOut">0 ккал</div><div class="kcal-sub" id="goalNote"></div></div>
+<div class="macros">
+<div class="macro-item"><div class="macro-num" id="pOut">0 г</div><div class="macro-lbl">Белки</div></div>
+<div class="macro-item"><div class="macro-num" id="fOut">0 г</div><div class="macro-lbl">Жиры</div></div>
+<div class="macro-item"><div class="macro-num" id="cOut">0 г</div><div class="macro-lbl">Углеводы</div></div>
+<div class="macro-item"><div class="macro-num" id="wOut">0 л</div><div class="macro-lbl">Вода/день</div></div>
+</div>
+<div class="tip" id="tipText"></div>
+<button type="button" class="tg-btn tg-primary" id="btnChannel">Забрать бесплатный гайд в канале Новы Веллер</button>
+<button type="button" class="tg-btn tg-secondary" id="btnChat">Написать Нове для персонального разбора</button>
+</div>
+<p class="disclaimer">Материал носит ознакомительный характер и не заменяет консультацию врача. Расчёт предназначен для взрослых (18+).</p>
+</div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) { try { tg.ready(); tg.expand(); } catch(e) {} }
+  var lastSummary = "";
+  var domain = ["https:", "", "t.me"].join("/");
 
-    <div class="card">
-      <span class="label">Ваш пол</span>
-      <div class="row">
-        <label><input type="radio" name="gender" value="female" checked><span class="radio-btn">Женский</span></label>
-        <label><input type="radio" name="gender" value="male"><span class="radio-btn">Мужской</span></label>
-      </div>
+  function openTgLink(url) {
+    if (tg && typeof tg.openTelegramLink === "function") {
+      try { tg.openTelegramLink(url); return; } catch(e) {}
+    }
+    window.open(url, "_blank");
+  }
 
-      <div class="row-3">
-        <div>
-          <label class="label" for="age">Возраст (лет)</label>
-          <input type="number" id="age" value="32" min="18" max="90" />
-        </div>
-        <div>
-          <label class="label" for="height">Рост (см)</label>
-          <input type="number" id="height" value="165" min="130" max="220" />
-        </div>
-        <div>
-          <label class="label" for="weight">Вес (кг)</label>
-          <input type="number" id="weight" value="68" min="35" max="250" />
-        </div>
-      </div>
+  document.getElementById("btnChannel").addEventListener("click", function() {
+    openTgLink(domain + "/nova_veller");
+  });
 
-      <div class="field">
-        <label class="label" for="activity">Уровень активности</label>
-        <select id="activity">
-          <option value="1.2">Минимальная (сидячая работа, мало шагов)</option>
-          <option value="1.375" selected>Лёгкая (прогулки, 1–2 тренировки в неделю)</option>
-          <option value="1.55">Средняя (3–4 тренировки, активный день)</option>
-          <option value="1.725">Высокая (5+ тренировок или физический труд)</option>
-        </select>
-      </div>
+  document.getElementById("btnChat").addEventListener("click", function() {
+    var base = domain + "/vellernova";
+    openTgLink(lastSummary ? base + "?text=" + encodeURIComponent(lastSummary) : base);
+  });
 
-      <div class="field">
-        <label class="label" for="goal">Ваша главная цель</label>
-        <select id="goal">
-          <option value="lose" selected>Комфортное похудение и снижение отёков</option>
-          <option value="maintain">Поддержание текущего веса и тонуса</option>
-          <option value="gain">Плавный набор мышечной массы</option>
-        </select>
-      </div>
+  document.getElementById("calcBtn").addEventListener("click", function() {
+    var genderEl = document.querySelector('input[name="gender"]:checked');
+    var gender = genderEl ? genderEl.value : "female";
+    var age = parseFloat(document.getElementById('age').value) || 30;
+    var height = parseFloat(document.getElementById('height').value) || 165;
+    var weight = parseFloat(document.getElementById('weight').value) || 65;
+    var act = parseFloat(document.getElementById('activity').value) || 1.375;
+    var goalSelect = document.getElementById('goal');
+    var goal = goalSelect.value;
+    var goalText = goalSelect.options[goalSelect.selectedIndex].text;
 
-      <button class="btn-calc" onclick="calculate()">Рассчитать мою норму</button>
-    </div>
+    var bmr = (10 * weight) + (6.25 * height) - (5 * age) + (gender === 'male' ? 5 : -161);
+    var tdee = bmr * act;
+    var target = Math.round(tdee);
+    var note = "Баланс для стабильного веса и энергии";
+    var tip = "Совет от Новы: включайте источник белка и порцию овощей в каждый основной приём пищи — это надолго сохраняет сытость.";
+    var minSafe = gender === 'male' ? 1500 : 1200;
 
-    <div class="card result-box" id="result">
-      <div class="kcal-banner">
-        <div class="kcal-title">Ваша дневная норма</div>
-        <div class="kcal-val" id="kcalOut">0 ккал</div>
-        <div class="kcal-sub" id="goalNote"></div>
-      </div>
-
-      <div class="macros">
-        <div class="macro-item"><div class="macro-num" id="pOut">0 г</div><div class="macro-lbl">Белки</div></div>
-        <div class="macro-item"><div class="macro-num" id="fOut">0 г</div><div class="macro-lbl">Жиры</div></div>
-        <div class="macro-item"><div class="macro-num" id="cOut">0 г</div><div class="macro-lbl">Углеводы</div></div>
-        <div class="macro-item"><div class="macro-num" id="wOut">0 л</div><div class="macro-lbl">Вода/день</div></div>
-      </div>
-
-      <div class="tip" id="tipText"></div>
-
-      <button class="tg-btn tg-primary" onclick="openChannel()">Забрать бесплатный гайд в канале Новы Веллер</button>
-      <button class="tg-btn tg-secondary" onclick="openChat()">Написать Нове для персонального разбора</button>
-    </div>
-
-    <p class="disclaimer">Материал носит ознакомительный характер и не заменяет консультацию врача. Расчёт предназначен для взрослых (18+).</p>
-  </div>
-
-  <script>
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
-
-    let lastSummary = "";
-    const tgDomain = "https://t.me";
-
-    function openTgLink(url) {
-      if (tg && typeof tg.openTelegramLink === "function") {
-        tg.openTelegramLink(url);
-      } else {
-        window.open(url, "_blank");
-      }
+    if (goal === 'lose') {
+      target = Math.max(minSafe, Math.round(tdee * 0.85));
+      note = "Мягкий дефицит (-15%) для снижения веса и отёков";
+      tip = "Совет от Новы: распределяйте норму воды равномерно в течение дня, а основную часть жидкости выпивайте до 18:00, чтобы избежать утренних отёков.";
+    } else if (goal === 'gain') {
+      target = Math.round(tdee * 1.12);
+      note = "Плавный профицит (+12%) для качественного набора";
+      tip = "Совет от Новы: добавляйте калории за счёт сложных углеводов и полезных жиров, сочетая питание с силовыми тренировками.";
     }
 
-    function openChannel() {
-      openTgLink(tgDomain + "nova_veller");
-    }
+    var hM = height / 100;
+    var bmi = weight / (hM * hM);
+    var idealW = (gender === 'male' ? 23 : 21.5) * (hM * hM);
+    var calcW = bmi > 26 ? idealW + 0.25 * (weight - idealW) : weight;
 
-    function openChat() {
-      const base = tgDomain + "vellernova";
-      const url = lastSummary ? base + "?text=" + encodeURIComponent(lastSummary) : base;
-      openTgLink(url);
-    }
+    var protein = Math.round(calcW * (goal === 'lose' ? 1.6 : 1.45));
+    var fat = Math.round(calcW * 0.85);
+    var carbs = Math.max(100, Math.round((target - (protein * 4 + fat * 9)) / 4));
+    var water = Math.min(2.8, Math.max(1.5, calcW * 0.03)).toFixed(1);
 
-    function calculate() {
-      const gender = document.querySelector('input[name="gender"]:checked').value;
-      const age = parseFloat(document.getElementById('age').value) || 30;
-      const height = parseFloat(document.getElementById('height').value) || 165;
-      const weight = parseFloat(document.getElementById('weight').value) || 65;
-      const act = parseFloat(document.getElementById('activity').value);
-      const goalSelect = document.getElementById('goal');
-      const goal = goalSelect.value;
-      const goalText = goalSelect.options[goalSelect.selectedIndex].text;
+    document.getElementById('kcalOut').textContent = target + ' ккал';
+    document.getElementById('goalNote').textContent = note;
+    document.getElementById('pOut').textContent = protein + ' г';
+    document.getElementById('fOut').textContent = fat + ' г';
+    document.getElementById('cOut').textContent = carbs + ' г';
+    document.getElementById('wOut').textContent = water + ' л';
+    document.getElementById('tipText').textContent = tip;
 
-      let bmr = (10 * weight) + (6.25 * height) - (5 * age) + (gender === 'male' ? 5 : -161);
-      let tdee = bmr * act;
-      let target = tdee;
-      let note = "Баланс для стабильного веса и энергии";
-      let tip = "Совет от Новы: старайтесь включать источник белка и порцию овощей в каждый основной приём пищи — это надолго сохраняет сытость.";
+    lastSummary = "Привет, Нова! Хочу персональный разбор.\nМои данные: " + (gender === 'male' ? 'М' : 'Ж') + ", " + age + " лет, рост " + height + " см, вес " + weight + " кг.\nЦель: " + goalText + ".\nКалькулятор рассчитал: " + target + " ккал (Б: " + protein + "г, Ж: " + fat + "г, У: " + carbs + "г, вода: " + water + " л).";
 
-      const minSafe = gender === 'male' ? 1500 : 1200;
-
-      if (goal === 'lose') {
-        target = Math.max(minSafe, Math.round(tdee * 0.85));
-        note = "Мягкий дефицит (-15%) для снижения веса и отёков";
-        tip = "Совет от Новы: распределяйте норму воды равномерно в течение дня, а основную часть жидкости выпивайте до 18:00, чтобы избежать утренних отёков.";
-      } else if (goal === 'gain') {
-        target = Math.round(tdee * 1.12);
-        note = "Плавный профицит (+12%) для качественного набора";
-        tip = "Совет от Новы: добавляйте калории за счёт сложных углеводов (крупы, цельнозерновой хлеб) и полезных жиров, сочетая питание с силовыми тренировками.";
-      } else {
-        target = Math.round(tdee);
-      }
-
-      const hMeters = height / 100;
-      const bmi = weight / (hMeters * hMeters);
-      const idealWeight = (gender === 'male' ? 23 : 21.5) * (hMeters * hMeters);
-      const calcWeight = bmi > 26 ? idealWeight + 0.25 * (weight - idealWeight) : weight;
-
-      const protein = Math.round(calcWeight * (goal === 'lose' ? 1.6 : 1.45));
-      const fat = Math.round(calcWeight * 0.85);
-      const carbs = Math.max(100, Math.round((target - (protein * 4 + fat * 9)) / 4));
+    var res = document.getElementById('result');
+    res.style.display = 'block';
+    res.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
